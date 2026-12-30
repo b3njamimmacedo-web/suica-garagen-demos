@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Royal Autogarage GmbH — Zürich (Entwurf)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --ink: #141413;
+      --muted: #52524E;
+      --line: #E3E3DE;
+      --accent: #B91C1C;
+      --accent-soft: #FEF2F2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .demo-bar {
+      background: #141413;
+      color: #E5E5E0;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .demo-bar strong { color: #FFFFFF; font-weight: 600; }
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      max-width: 120px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-text {
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { filter: brightness(0.92); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .btn-outline:hover { background: var(--ink); color: #FFFFFF; }
+
+    /* Hero: Swiss asymmetric 12-col editorial grid */
+    .hero {
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 4.2vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+    .lead-copy {
+      margin: 0 0 28px;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 54ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .rating-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .rating-num {
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .rating-label { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .rating-src { font-size: 12px; color: var(--muted); }
+
+    .hero-media {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 10px;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+      background: #ECECE8;
+    }
+    .hero-media figcaption {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-spec-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      padding: 28px;
+    }
+    .spec-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .spec-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .spec-dl { margin: 0; }
+    .spec-dl > div {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .spec-dl dt { color: var(--muted); font-weight: 500; }
+    .spec-dl dd { margin: 0; color: var(--ink); font-weight: 500; }
+    .spec-note {
+      margin: 16px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Facts bar */
+    .facts-band {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .fact-item {
+      padding: 20px 24px 20px 0;
+      border-right: 1px solid var(--line);
+    }
+    .fact-item:not(:first-child) { padding-left: 24px; }
+    .fact-item:last-child { border-right: none; padding-right: 0; }
+    .fact-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .fact-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Sections */
+    section.block {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .sec-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 2.8vw, 32px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .sec-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Numbered Swiss Service Table */
+    .svc-list { border-top: 1px solid var(--ink); }
+    .svc-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .svc-num {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .svc-body h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .svc-body p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Booking + Assistant 2-column functional workspace */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 28px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .panel-head h3 { margin: 0; font-size: 18px; letter-spacing: -0.015em; }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #CFCFC8;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      color: var(--ink);
+      display: none;
+    }
+
+    /* 24/7 Assistant Mock */
+    .chat-box {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 14px;
+      min-height: 210px;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      max-width: 92%;
+    }
+    .msg-bot {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      align-self: flex-start;
+    }
+    .msg-user {
+      background: var(--ink);
+      color: #FFFFFF;
+      align-self: flex-end;
+    }
+    .qa-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .qa-chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+    .qa-chip:hover { border-color: var(--ink); }
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input-row input { flex: 1; }
+    .wa-optin {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Hours & Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+    }
+    table.hours {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table.hours td {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    table.hours td:last-child { text-align: right; color: var(--ink); font-weight: 500; }
+    .contact-dl { margin: 0; }
+    .contact-dl > div {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .contact-dl dt { color: var(--muted); }
+    .contact-dl dd { margin: 0; font-weight: 500; }
+    .contact-dl a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+    footer {
+      padding: 28px 0 40px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .sec-grid, .tools-grid, .contact-grid, .facts-grid {
+        grid-template-columns: 1fr;
+      }
+      .fact-item { border-right: none; border-bottom: 1px solid var(--line); padding: 16px 0; }
+      .fact-item:not(:first-child) { padding-left: 0; }
+      .fact-item:last-child { border-bottom: none; }
+      nav a.hide-sm { display: none; }
+      .hero { padding: 36px 0; }
+      .hero-media img { height: 240px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span><strong>DEMO / ENTWURF</strong> · Unverbindliche Vorschau für Royal Autogarage GmbH (Zürich)</span>
+    <span class="mono">noindex · Erstellt von Conectei</span>
+  </div>
+
+  <header>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="https://www.royal-autogarage.ch/uploads/1/3/3/0/133023711/logo.jpg" alt="Royal Autogarage Logo" />
+        <div>
+          <span class="brand-text">Royal Autogarage</span>
+          <span class="brand-sub">Kreis 4 (Werd) · Zürich</span>
+        </div>
+      </a>
+      <nav>
+        <a class="hide-sm" href="#leistungen">Leistungen</a>
+        <a class="hide-sm" href="#termin">Online-Termin</a>
+        <a class="hide-sm" href="#kontakt">Öffnungszeiten</a>
+        <a class="btn btn-primary" href="#termin">Termin anfragen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="kicker">Lehrbetrieb · Alle Marken · Zürich Kreis 4</span>
+          <h1>Service, MFK und Reparaturen im Kreis 4.</h1>
+          <p class="lead-copy">Unabhängige Werkstatt an der Zweierstrasse 35 für alle Marken. Persönliche Beratung durch Saddam und Mohammed Ajrawi, inklusive Pneuservice, Carrosserie und Lieferwagen-Vermietung.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#termin">Werkstatt-Termin buchen</a>
+            <a class="btn btn-outline mono" href="tel:0442423842">044 242 38 42</a>
+          </div>
+          
+    <div class="rating-strip">
+      <div class="rating-num mono">4,7 / 5</div>
+      <div>
+        <div class="rating-label">116 Bewertungen</div>
+        <div class="rating-src">Quelle: zuri.net / Google (Stand Dez. 2026)</div>
+      </div>
+    </div>
+        </div>
+        
+    <figure class="hero-media">
+      <img src="https://www.royal-autogarage.ch/uploads/1/3/3/0/133023711/royal17_orig.jpg" alt="Royal Autogarage GmbH Werkstatt in Zürich" loading="eager" />
+      <figcaption>Foto: royal-autogarage.ch (öffentliche Website, Platzhalter für diesen Entwurf)</figcaption>
+    </figure>
+      </div>
+    </section>
+
+    <div class="facts-band">
+      <div class="wrap facts-grid">
+        
+    <div class="fact-item">
+      <span class="fact-label">Standort</span>
+      <span class="fact-val">Zweierstrasse 35, 8004 Zürich (1 Min. Tram Werd)</span>
+    </div>
+    <div class="fact-item">
+      <span class="fact-label">Leitung</span>
+      <span class="fact-val">Saddam &amp; Mohammed Ajrawi (Anerkannter Lehrbetrieb)</span>
+    </div>
+    <div class="fact-item">
+      <span class="fact-label">Samstagsbetrieb</span>
+      <span class="fact-val">Durchgehend geöffnet von 08:00 bis 16:00 Uhr</span>
+    </div>
+      </div>
+    </div>
+
+    <section class="block" id="leistungen">
+      <div class="wrap sec-grid">
+        <div>
+          <span class="sec-label">Werkstatt-Angebot</span>
+          <h2>Leistungen im Überblick</h2>
+          <p class="sec-desc">Alle Arbeiten werden direkt bei uns in Zürich ausgeführt. Klare Absprachen vor Arbeitsbeginn, ohne unnötigen Teiletausch.</p>
+        </div>
+        <div class="svc-list">
+          
+    <div class="svc-row">
+      <div class="svc-num">01</div>
+      <div class="svc-body">
+        <h3>Service und Reparaturen aller Marken</h3>
+        <p>Wartung nach Herstellervorgaben, Bremsen, Auspuff, Kupplung und allgemeine Mechanik.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-num">02</div>
+      <div class="svc-body">
+        <h3>MFK-Vorbereitung und Vorführen</h3>
+        <p>Durchsicht vor dem Termin beim Strassenverkehrsamt und auf Wunsch direktes Vorführen.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-num">03</div>
+      <div class="svc-body">
+        <h3>Pneuservice</h3>
+        <p>Saisonaler Rad- und Reifenwechsel, Auswuchten und Kontrolle von Profil und Luftdruck.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-num">04</div>
+      <div class="svc-body">
+        <h3>Klimaanlagenservice</h3>
+        <p>Dichtheitsprüfung, Desinfektion und Neubefüllung der Klimaanlage.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-num">05</div>
+      <div class="svc-body">
+        <h3>Abgastests (Benzin und Diesel)</h3>
+        <p>Gesetzliche Abgaswartung für Personenwagen und Nutzfahrzeuge.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-num">06</div>
+      <div class="svc-body">
+        <h3>Carrosserie und Lackierung</h3>
+        <p>Instandstellung nach Park- oder Unfallschäden und fachgerechte Lackierarbeiten.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-num">07</div>
+      <div class="svc-body">
+        <h3>Lieferwagen-Vermietung</h3>
+        <p>Direkte Vermietung von Lieferwagen an der Zweierstrasse für Umzug oder Transport.</p>
+      </div>
+    </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="termin">
+      <div class="wrap">
+        <div style="margin-bottom: 28px;">
+          <span class="sec-label">Digitale Annahme (Interaktive Vorschau)</span>
+          <h2>Termin online anfragen oder Frage direkt klären</h2>
+        </div>
+        <div class="tools-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Werkstatt-Termin buchen</h3>
+              <span class="tag">Demo-Widget</span>
+            </div>
+            <form id="bookingForm" class="form-grid">
+              <div class="field">
+                <label for="bService">Gewünschte Leistung</label>
+                <select id="bService" required>
+                  <option value="MFK-Vorbereitung">MFK-Vorbereitung</option>
+                  <option value="Reifenwechsel / Einlagerung">Reifenwechsel / Einlagerung</option>
+                  <option value="Service / Wartung">Service / Wartung</option>
+                  <option value="Reparatur / Diagnose">Reparatur / Diagnose</option>
+                  <option value="Carrosserie / Kostenvoranschlag">Carrosserie / Kostenvoranschlag</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bCar">Fahrzeug (Marke &amp; Modell)</label>
+                <input id="bCar" type="text" placeholder="z. B. VW Golf 2019" required />
+              </div>
+              <div class="field">
+                <label for="bDate">Wunschdatum</label>
+                <input id="bDate" type="date" value="2027-01-12" required />
+              </div>
+              <div class="field">
+                <label for="bSlot">Zeitfenster</label>
+                <select id="bSlot">
+                  <option>Morgen (07:30 – 11:30)</option>
+                  <option>Nachmittag (13:30 – 17:00)</option>
+                  <option>Samstag Vormittag</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bName">Ihr Name</label>
+                <input id="bName" type="text" placeholder="Vor- und Nachname" required />
+              </div>
+              <div class="field">
+                <label for="bPhone">Telefon / Mobile</label>
+                <input id="bPhone" type="tel" placeholder="079 000 00 00" required />
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Terminvorschlag absenden (Demo)</button>
+              </div>
+            </form>
+            <div id="bookingStatus" class="form-status"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>24/7 Werkstatt-Assistent</h3>
+              <span class="tag">KI-Vorschau</span>
+            </div>
+            <div id="chatBox" class="chat-box" aria-live="polite">
+              <div class="msg msg-bot">
+                Guten Tag. Ich beantworte Fragen zu Öffnungszeiten, MFK und Terminen bei Royal Autogarage auch abends und am Wochenende.
+              </div>
+            </div>
+            <div class="qa-chips">
+    <button type="button" class="qa-chip" data-idx="0">Haben Sie am Samstag geöffnet?</button>
+    <button type="button" class="qa-chip" data-idx="1">Führen Sie das Auto auch direkt bei der MFK vor?</button>
+    <button type="button" class="qa-chip" data-idx="2">Kann ich bei Ihnen einen Lieferwagen mieten?</button></div>
+            <form id="chatForm" class="chat-input-row">
+              <input id="chatInput" type="text" placeholder="Frage eingeben (z. B. MFK, Samstag, Adresse)" />
+              <button type="submit" class="btn btn-outline">Fragen</button>
+            </form>
+            <div class="wa-optin">
+              <strong>WhatsApp-Status (nach Kunden-Zustimmung):</strong> Kunden können nach der Terminbuchung optional Erinnerungen und Abhol-Benachrichtigungen über die offizielle WhatsApp Business API erhalten.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="kontakt">
+      <div class="wrap">
+        <div style="margin-bottom: 28px;">
+          <span class="sec-label">Standort &amp; Zeiten</span>
+          <h2>Kontakt und Öffnungszeiten</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="panel">
+            <h3 style="margin: 0 0 12px; font-size: 16px;">Öffnungszeiten</h3>
+            <table class="hours">
+              <tbody>
+    <tr>
+      <td>Montag – Freitag</td>
+      <td class="mono">07:30 – 12:00 / 13:00 – 18:00</td>
+    </tr>
+    <tr>
+      <td>Samstag</td>
+      <td class="mono">08:00 – 16:00</td>
+    </tr>
+    <tr>
+      <td>Sonntag</td>
+      <td class="mono">Geschlossen</td>
+    </tr></tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <h3 style="margin: 0 0 12px; font-size: 16px;">Direktkontakt</h3>
+            <dl class="contact-dl">
+              <div><dt>Betrieb</dt><dd>Royal Autogarage GmbH</dd></div>
+              <div><dt>Adresse</dt><dd>Zweierstrasse 35, 8004 Zürich</dd></div>
+              <div><dt>Telefon</dt><dd class="mono"><a href="tel:0442423842">044 242 38 42</a></dd></div>
+              <div><dt>Mobile</dt><dd class="mono"><a href="tel:0765665550">076 566 55 50</a></dd></div>
+              <div><dt>E-Mail</dt><dd><a href="mailto:royal@royal-autogarage.ch">royal@royal-autogarage.ch</a></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>Royal Autogarage GmbH · Zweierstrasse 35, 8004 Zürich</span>
+      <span>Unverbindlicher Entwurf (Demo, noindex) · Erstellt von Conectei Software House · Case: autoservice-toni.vercel.app</span>
+    </div>
+  </footer>
+
+  <script>
+    const QA = [{"q":"Haben Sie am Samstag geöffnet?","a":"Ja. Wir sind am Samstag von 08:00 bis 16:00 Uhr an der Zweierstrasse 35 in 8004 Zürich für Sie da."},{"q":"Führen Sie das Auto auch direkt bei der MFK vor?","a":"Ja. Wir bereiten Ihr Fahrzeug auf die MFK vor und übernehmen auf Wunsch auch das Vorführen. Wählen Sie oben im Terminformular einfach «MFK-Vorbereitung»."},{"q":"Kann ich bei Ihnen einen Lieferwagen mieten?","a":"Ja, wir bieten Lieferwagen-Vermietung direkt ab Zweierstrasse 35 an. Nennen Sie uns kurz Datum und Dauer, dann prüfen wir die Verfügbarkeit."}];
+    const FALLBACK = "Vielen Dank für Ihre Frage. In der Live-Version prüft der Assistent freie Werkstatt-Zeitfenster direkt im Kalender oder leitet Ihre Anfrage strukturiert an Royal Autogarage (044 242 38 42) weiter.";
+
+    const bookingForm = document.getElementById("bookingForm");
+    const bookingStatus = document.getElementById("bookingStatus");
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const svc = document.getElementById("bService").value;
+      const car = document.getElementById("bCar").value;
+      const date = document.getElementById("bDate").value;
+      const slot = document.getElementById("bSlot").value;
+      bookingStatus.style.display = "block";
+      bookingStatus.innerHTML = "<strong>Demo-Modus:</strong> Anfrage für <em>" + svc + "</em> (" + car + ") am " + date + " (" + slot + ") erfasst. In der Live-Version erhält die Werkstatt den Termin direkt im Kalender und der Kunde eine automatische Bestätigung.";
+    });
+
+    const chatBox = document.getElementById("chatBox");
+    function appendMsg(text, who) {
+      const div = document.createElement("div");
+      div.className = "msg " + (who === "user" ? "msg-user" : "msg-bot");
+      div.textContent = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    document.querySelectorAll(".qa-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = QA[Number(btn.dataset.idx)];
+        if (!item) return;
+        appendMsg(item.q, "user");
+        setTimeout(() => appendMsg(item.a, "bot"), 180);
+      });
+    });
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const val = input.value.trim();
+      if (!val) return;
+      appendMsg(val, "user");
+      input.value = "";
+      const lower = val.toLowerCase();
+      const matched = QA.find(item =>
+        (lower.includes("samstag") && item.q.toLowerCase().includes("samstag")) ||
+        (lower.includes("mfk") && item.q.toLowerCase().includes("mfk")) ||
+        ((lower.includes("reifen") || lower.includes("pneu")) && item.q.toLowerCase().includes("reife")) ||
+        (lower.includes("adresse") && false)
+      );
+      setTimeout(() => {
+        if (lower.includes("adresse") || lower.includes("wo")) {
+          appendMsg("Sie finden uns an der Zweierstrasse 35, 8004 Zürich. Telefon: 044 242 38 42.", "bot");
+        } else {
+          appendMsg(matched ? matched.a : FALLBACK, "bot");
+        }
+      }, 200);
+    });
+  </script>
+</body>
+</html>
