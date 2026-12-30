@@ -103,6 +103,7 @@
     }
     nav a:hover { color: var(--ink); }
     .btn {
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -189,10 +190,10 @@
     }
     .hero-media img {
       width: 100%;
-      height: 360px;
-      object-fit: cover;
+      max-height: 380px;
+      object-fit: contain;
       display: block;
-      background: #ECECE8;
+      background: #FFFFFF;
     }
     .hero-media figcaption {
       margin-top: 10px;
@@ -500,6 +501,8 @@
       .fact-item:not(:first-child) { padding-left: 0; }
       .fact-item:last-child { border-bottom: none; }
       nav a.hide-sm { display: none; }
+      header .btn { padding: 8px 12px; font-size: 13px; }
+      .brand-logo { height: 28px; }
       .hero { padding: 36px 0; }
       .hero-media img { height: 240px; }
       .form-grid { grid-template-columns: 1fr; }

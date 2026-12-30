@@ -103,6 +103,7 @@
     }
     nav a:hover { color: var(--ink); }
     .btn {
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -189,10 +190,10 @@
     }
     .hero-media img {
       width: 100%;
-      height: 360px;
+      max-height: 380px;
       object-fit: cover;
       display: block;
-      background: #ECECE8;
+      background: #FFFFFF;
     }
     .hero-media figcaption {
       margin-top: 10px;
@@ -500,6 +501,8 @@
       .fact-item:not(:first-child) { padding-left: 0; }
       .fact-item:last-child { border-bottom: none; }
       nav a.hide-sm { display: none; }
+      header .btn { padding: 8px 12px; font-size: 13px; }
+      .brand-logo { height: 28px; }
       .hero { padding: 36px 0; }
       .hero-media img { height: 240px; }
       .form-grid { grid-template-columns: 1fr; }
@@ -515,7 +518,7 @@
   <header>
     <div class="wrap nav-inner">
       <a class="brand" href="#top">
-        <img class="brand-logo" src="https://awdgarage.ch/gallery/logo-big-ts1667383887.png" alt="AWD Garage Logo" />
+        <img class="brand-logo" src="https://awdgarage.ch/gallery/AWD%20Logo_smal-ts1667500713.png" alt="AWD Garage Logo" />
         <div>
           <span class="brand-text">AWD Garage</span>
           <span class="brand-sub">Winterthur-Seen · Winterthur</span>
@@ -551,10 +554,22 @@
     </div>
         </div>
         
-    <figure class="hero-media">
-      <img src="https://awdgarage.ch/gallery_gen/2d8fc71396991ac8345fcb053c8c6a58_1280x632_fit.png" alt="AWD-Garage Geitlinger M. Werkstatt in Winterthur" loading="eager" />
-      <figcaption>Foto: awdgarage.ch (öffentliche Website, Platzhalter für diesen Entwurf)</figcaption>
-    </figure>
+    <aside class="hero-spec-card" aria-label="Werkstatt-Steckbrief">
+      <div class="spec-head">
+        <span class="mono">WINTERTHUR · WINTERTHUR-SEEN</span>
+        <span class="mono">UNABHÄNGIGE GARAGE</span>
+      </div>
+      <div class="spec-title">Werkstatt-Steckbrief</div>
+      <dl class="spec-dl">
+        <div><dt>Adresse</dt><dd>Im Hölderli 15, 8405 Winterthur</dd></div>
+        <div><dt>Telefon</dt><dd class="mono">052 233 15 25</dd></div>
+        
+        <div><dt>E-Mail</dt><dd>info@awdgarage.ch</dd></div>
+        <div><dt>Fokus</dt><dd>RBV-berechtigt · Alltag, Sportwagen &amp; Oldtimer</dd></div>
+        <div><dt>Leitung</dt><dd>M. Geitlinger</dd></div>
+      </dl>
+      <p class="spec-note">Hinweis zum Entwurf: In der Live-Version werden hier Originalfotos Ihrer Werkstatt in Winterthur eingesetzt.</p>
+    </aside>
       </div>
     </section>
 
